@@ -1,0 +1,198 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}learnfluenceedu{% endblock %}</title>
+
+  <!-- Favicon (use your logo so the globe is replaced) -->
+  <link rel="icon" type="image/png" href="{% static 'investor/images/learnfluence_logo.png' %}?v=2">
+  <link rel="shortcut icon" href="{% static 'investor/images/learnfluence_logo.png' %}?v=2">
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+    .font-montserrat { font-family: 'Montserrat', sans-serif; }
+    .active-menu-item { background-color: #dbeafe; color: #1e40af; font-weight: 600; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f9fafb;
+    }
+    #content { flex: 1 0 auto; }
+    footer { flex-shrink: 0; }
+    [x-cloak] { display: none !important; }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(to bottom, white, #f9fafb);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-container {
+      max-width: 7xl;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo img { height: 3rem; transition: transform 0.3s ease; }
+    .logo img:hover { transform: scale(1.1); }
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: #1e40af;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .nav-menu a {
+      color: #1e40af;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      padding: 0.25rem 0.5rem; /* to support active background */
+      border-radius: 0.375rem;
+    }
+    .nav-menu a:hover { color: #60a5fa; }
+
+    /* Mobile Styles */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .header-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        width: 200px;
+        padding: 1rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .nav-menu.active { display: flex; }
+      .logo img { height: 2rem; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-montserrat">
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <!-- Logo -->
+      <div class="logo">
+        <a href="{% url 'investor_home' %}">
+          <img src="{% static 'investor/images/learnfluence_logo.png' %}" alt="Lakshya Logo" class="h-22 w-auto object-contain">
+        </a>
+      </div>
+
+      <!-- Hamburger Menu Button -->
+      <button class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Navigation -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="{% url 'investor_home' %}" class="menu-item">Home</a>
+        <!-- <a href="/about-us" class="menu-item">About Us</a> -->
+        <a href="{% url 'our_stories' %}" class="menu-item">Our Story</a>
+
+        {# Investors is now a plain link (no dropdown) #}
+        {% url 'investors' as investors_url %}
+        <a href="{{ investors_url }}"
+           class="menu-item {% if request.path == investors_url %}active-menu-item{% endif %}">
+          Investors
+        </a>
+
+        <!-- <a href="{% url 'corporate_governance' %}" class="hover:text-blue-600 transition">Corporate Governance</a>         -->
+        <a href="{% url 'contact_us' %}" class="menu-item">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page-specific content -->
+  <div id="content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-gradient-to-b from-white to-gray-50 border-t shadow-md text-blue-900 font-montserrat border-gray-200">
+    <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="space-y-2 flex flex-col items-start">
+        <img src="{% static 'investor/images/learnfluence_logo.png' %}" alt="Lakshya Footer Logo" class="h-20 mb-2 transition-transform hover:scale-105 duration-300 ml-1">
+        <p class="text-sm font-montserrat">Kochi | Kannur | Kozhikode | Kottayam | Thrissur | Trivandrum | Bengaluru | Coimbatore</p>
+      </div>
+      <div class="flex flex-col items-center space-y-4">
+        <div class="flex flex-col items-start space-y-2 text-sm font-montserrat">
+          <a href="/" class="block hover:text-blue-600 transition">Home</a>
+          <a href="{{ investors_url }}" class="block text-gray-500 hover:text-blue-600 transition">Investors</a>
+          <a href="{% url 'our_stories' %}" class="menu-item">Our Story</a>
+          <a href="{% url 'contact_us' %}" class="block text-gray-700 hover:text-blue-600 transition">Contact</a>
+          <!-- <a href="{% url 'corporate_governance' %}" class="block text-gray-700 hover:text-blue-600 transition">Corporate Governance</a> -->
+        </div>
+      </div>
+      <div class="flex flex-col items-start md:items-end space-y-4">
+        <div class="space-y-1 text-sm font-montserrat">
+          <p>D, D1, C & C1, 49/137, Ponnurunni, Vyttila, Ernakulam, Kerala 682019</p>
+          <p>Mon to Sun | 09:00 to 19:00</p>
+          <p>✉️ info@learnfluenceedu.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-left py-4 text-sm font-montserrat bg-gray-100 border-t border-gray-200 flex justify-between items-center pl-16">
+      <span>Copyright © 2025 All rights reserved with Learnfluence Education Limited (Formerly known as Learnfluence Education Private Limited).</span>
+      <div class="space-y-1 text-sm font-montserrat text-right pr-16">
+        <a href="/privacy-policy" class="hover:text-blue-600 transition block">Privacy Policy</a>
+        <a href="/terms" class="hover:text-blue-600 transition block mt-2">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  <script>
+    // Mobile menu toggle only (dropdown removed)
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.header-container')) {
+        navMenu.classList.remove('active');
+      }
+    });
+
+    // Optional: highlight active menu item by path if not using server-side active state
+    function highlightActiveMenuItem() {
+      const currentPath = window.location.pathname;
+      document.querySelectorAll('.menu-item').forEach(item => {
+        const href = item.getAttribute('href');
+        if (href === currentPath) item.classList.add('active-menu-item');
+      });
+    }
+    document.addEventListener('DOMContentLoaded', highlightActiveMenuItem);
+  </script>
+</body>
+</html>
+

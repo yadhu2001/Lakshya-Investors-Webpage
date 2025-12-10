@@ -1,0 +1,20 @@
+{% extends 'investor/base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto p-8 text-blue-950">
+    <h1 class="text-3xl font-bold mb-8">Financial Highlights</h1>
+
+    <div class="flex justify-between items-center border-b pb-4">
+        <div>
+            <h2 class="text-xl font-semibold">Summary of Financial Indicators</h2>
+            <p class="text-gray-600 text-sm">(e.g., past 5–10 years)</p>
+        </div>
+  <a href="#" 
+     class="group relative w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 shadow flex items-center justify-center transition duration-200">
+    <span class="text-white text-lg font-bold">+</span>
+    <span class="absolute -top-8 left-1/2 -translate-x-1/2 text-xs text-gray-600 opacity-0 group-hover:opacity-100 transition duration-200">
+      View PDF
+    </span>
+  </a>    </div>
+</div>
+{% endblock %}

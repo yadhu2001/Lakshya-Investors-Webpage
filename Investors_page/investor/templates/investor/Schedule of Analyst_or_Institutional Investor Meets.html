@@ -1,0 +1,90 @@
+{% extends "investor/base.html" %}
+{% block title %}Schedule of Analyst/Institutional Investor Meets | Lakshya Investor Hub{% endblock %}
+
+{% block content %}
+<script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<section class="max-w-6xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-bold text-[#1E40AF] mb-8">{{ page_title }}</h2>
+
+  <div x-data="{ tab: 'upcoming' }">
+    <!-- Tabs -->
+    <div class="border-b flex space-x-4 mb-8">
+      <button
+        @click="tab = 'upcoming'"
+        :class="tab === 'upcoming' ? 'border-blue-600 text-blue-600' : 'text-gray-600'"
+        class="py-2 px-4 font-bold border-b-4 focus:outline-none transition">
+        Upcoming Events
+      </button>
+      <button
+        @click="tab = 'previous'"
+        :class="tab === 'previous' ? 'border-blue-600 text-blue-600' : 'text-gray-600'"
+        class="py-2 px-4 font-bold border-b-4 focus:outline-none transition">
+        Previous Events
+      </button>
+    </div>
+
+    <!-- Upcoming Events -->
+    <div x-show="tab === 'upcoming'" x-transition class="space-y-6 mb-12">
+      {% if upcoming_grouped %}
+        {% for section, docs in upcoming_grouped.items %}
+        <div x-data="{ open: false }" class="border-b pb-4">
+          <div class="flex justify-between items-center flex-wrap gap-4">
+            <h3 class="text-lg font-semibold text-gray-900 flex-1 min-w-0">{{ section }}</h3>
+            <button
+              @click="open = !open"
+              class="group w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 shadow flex items-center justify-center transition duration-300 focus:outline-none shrink-0">
+              <span class="text-white text-lg font-bold" x-text="open ? '-' : '+'"></span>
+            </button>
+          </div>
+
+          <div x-show="open"
+               x-transition:enter="transition ease-out duration-500"
+               x-transition:enter-start="opacity-0 transform scale-95"
+               x-transition:enter-end="opacity-100 transform scale-100"
+               x-transition:leave="transition ease-in duration-400"
+               x-transition:leave-start="opacity-100 transform scale-100"
+               x-transition:leave-end="opacity-0 transform scale-95"
+               class="mt-4 space-y-6">
+            {% include "investor/_analyst_meet_items.html" with docs=docs %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-gray-600 italic">No upcoming events.</p>
+      {% endif %}
+    </div>
+
+    <!-- Previous Events -->
+    <div x-show="tab === 'previous'" x-transition class="space-y-6">
+      {% if previous_grouped %}
+        {% for section, docs in previous_grouped.items %}
+        <div x-data="{ open: false }" class="border-b pb-4">
+          <div class="flex justify-between items-center flex-wrap gap-4">
+            <h3 class="text-lg font-semibold text-gray-900 flex-1 min-w-0">{{ section }}</h3>
+            <button
+              @click="open = !open"
+              class="group w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 shadow flex items-center justify-center transition duration-300 focus:outline-none shrink-0">
+              <span class="text-white text-lg font-bold" x-text="open ? '-' : '+'"></span>
+            </button>
+          </div>
+
+          <div x-show="open"
+               x-transition:enter="transition ease-out duration-500"
+               x-transition:enter-start="opacity-0 transform scale-95"
+               x-transition:enter-end="opacity-100 transform scale-100"
+               x-transition:leave="transition ease-in duration-400"
+               x-transition:leave-start="opacity-100 transform scale-100"
+               x-transition:leave-end="opacity-0 transform scale-95"
+               class="mt-4 space-y-6">
+            {% include "investor/_analyst_meet_items.html" with docs=docs %}
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-gray-600 italic">No previous events.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

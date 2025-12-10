@@ -1,0 +1,663 @@
+{% extends 'investor/base.html' %}
+{% block title %}Investors | learnfluenceedu{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 py-12">
+  <!-- Hero -->
+  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-slate-50 to-white ring-1 ring-slate-200">
+    <div class="px-6 sm:px-10 py-10">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v7h16v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Z"/></svg>
+          Investor Hub
+        </span>
+        <h2 class="mt-3 text-3xl font-semibold text-slate-900 font-montserrat">Investor Information</h2>
+      <p class="mt-4 text-slate-600 leading-relaxed font-montserrat">
+  Learnfluence Education Limited operates with a commitment to transparent governance and sustainable growth. 
+  Our EdTech business model combines scalable technology platforms with high-quality course content, 
+  addressing a large and growing market opportunity in commerce&nbsp;education.
+</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordions -->
+  <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6" x-data="{ active: null }">
+    {% comment %} Use: card header -> button, body -> div {% endcomment %}
+
+    <!-- Financials & Reports -->
+    <div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+      <button
+        @click="active = active === 'financials' ? null : 'financials'"
+        :aria-expanded="(active === 'financials').toString()"
+        aria-controls="panel-financials"
+        class="w-full px-6 py-4 flex items-center justify-between text-left group"
+      >
+        <div class="flex items-center gap-3">
+          <!-- icon kept but hidden -->
+          <span class="hidden" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v2H4zM5 9h6v10H5zm8 0h6v6h-6z"/></svg>
+          </span>
+          <span class="text-lg font-semibold text-slate-900 group-hover:text-blue-700">Financials &amp; Reports</span>
+        </div>
+        <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'financials'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      {% if show_quarterly or show_annual or show_highlights or show_analyst or show_monitoring %}
+      <div id="panel-financials" x-show="active === 'financials'" x-cloak x-transition
+           class="border-t border-slate-200 bg-slate-50/40">
+        <ul class="divide-y divide-slate-200">
+          {% if show_quarterly %}
+          <li>
+            <a href="{% url 'quarterly-results' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Quarterly Results
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          {% if show_annual %}
+          <li>
+            <a href="{% url 'annual_reports' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Annual Reports
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          <li>
+            <a href="{% url 'annual_returns' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Annual Returns
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% if show_highlights %}
+          <li>
+            <a href="{% url 'financial-highlights' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Financial Highlights
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          <li>
+            <a href="{% url 'financial_reports' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Financial Reports
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% if show_analyst %}
+          <li>
+            <a href="{% url 'analyst_presentations' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Analyst Presentations
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          {% if show_monitoring %}
+          <li>
+            <a href="{% url 'monitoring-agency-reports' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Monitoring Agency Reports
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Industry Reports -->
+<div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+  <button
+    @click="active = active === 'industry' ? null : 'industry'"
+    :aria-expanded="(active === 'industry').toString()"
+    aria-controls="panel-industry"
+    class="w-full px-6 py-4 flex items-center justify-between text-left group"
+  >
+    <div class="flex items-center gap-3">
+      <span class="hidden" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4h16v2H4zM5 9h6v10H5zm8 0h6v6h-6z"/>
+        </svg>
+      </span>
+      <span class="text-lg font-semibold text-slate-900 group-hover:text-blue-700">Industry Reports</span>
+    </div>
+    <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'industry'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+    </svg>
+  </button>
+
+  <div id="panel-industry" x-show="active === 'industry'" x-cloak x-transition
+       class="border-t border-slate-200 bg-slate-50/40">
+    <ul class="divide-y divide-slate-200">
+      <li>
+        <a href="{% url 'industry_report_list' %}" onclick="setActiveMenuItem(this)"
+           class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          View Industry Reports
+          <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+    <!-- Group Company (NEW) -->
+<div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+  <button
+    @click="active = active === 'groupcompanies' ? null : 'groupcompanies'"
+    :aria-expanded="(active === 'groupcompanies').toString()"
+    aria-controls="panel-groupcompanies"
+    class="w-full px-6 py-4 flex items-center justify-between text-left group"
+  >
+    <div class="flex items-center gap-3">
+      <span class="hidden" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4h16v8H4zM4 14h7v6H4zm9 0h7v6h-7z"/>
+        </svg>
+      </span>
+      <span class="text-lg font-semibold text-slate-900 group-hover:text-blue-700">Group Company</span>
+    </div>
+    <svg class="h-5 w-5 text-slate-400 transition-transform duration-200"
+         :class="{'rotate-90': active === 'groupcompanies'}"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+    </svg>
+  </button>
+
+  <div id="panel-groupcompanies" x-show="active === 'groupcompanies'" x-cloak x-transition
+       class="border-t border-slate-200 bg-slate-50/40">
+    <ul class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+      {% for c in group_companies %}
+        <li class="{% if forloop.first and forloop.last %}sm:col-span-2{% endif %}">
+          <a href="{% url 'group_financial_reports' %}?company={{ c.slug }}"
+             class="flex items-center px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+            <span class="flex-1">{{ c.name }}</span>
+            <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </li>
+      {% empty %}
+        <li class="px-6 py-3 text-sm text-slate-500 sm:col-span-2">No group companies added yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<!-- Offer Documents -->
+<div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+  <button
+    @click="active = active === 'offerdocs' ? null : 'offerdocs'"
+    :aria-expanded="(active === 'offerdocs').toString()"
+    aria-controls="panel-offerdocs"
+    class="w-full px-6 py-4 flex items-center justify-between text-left group"
+  >
+    <div class="flex items-center gap-3">
+      <span class="hidden" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4h16v2H4zM5 9h14v10H5z"/>
+        </svg>
+      </span>
+      <span class="text-lg font-semibold text-slate-900 group-hover:text-blue-700">
+        Draft Red Herring Prospectus(DRHP)
+      </span>
+    </div>
+    <svg class="h-5 w-5 text-slate-400 transition-transform duration-200"
+         :class="{'rotate-90': active === 'offerdocs'}"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+    </svg>
+  </button>
+
+  <div id="panel-offerdocs" x-show="active === 'offerdocs'" x-cloak x-transition
+       class="border-t border-slate-200 bg-slate-50/40">
+    <ul class="divide-y divide-slate-200">
+      <li>
+        <a href="{% url 'company_offer_documents' %}" onclick="setActiveMenuItem(this)"
+           class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          Draft Red Herring Prospectus(DRHP)
+          <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+    <!-- Corporate Governance -->
+    <div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+      <button
+        @click="active = active === 'governance' ? null : 'governance'"
+        :aria-expanded="(active === 'governance').toString()"
+        aria-controls="panel-governance"
+        class="w-full px-6 py-4 flex items-center justify-between text-left group"
+      >
+        <div class="flex items-center gap-3">
+          <!-- icon kept but hidden -->
+          <span class="hidden" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h18v2H3zm0 4h12v2H3zm0 4h18v2H3z"/></svg>
+          </span>
+          <span class="text-lg font-semibold text-slate-900 group-hover:text-indigo-700">Corporate Governance</span>
+        </div>
+        <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'governance'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      {% if show_committee or show_appointment or show_familiarization or show_codeofconduct or show_vigil or show_policies or show_secretarial or show_corp_gov_report %}
+      <div id="panel-governance" x-show="active === 'governance'" x-cloak x-transition
+           class="border-t border-slate-200 bg-slate-50/40">
+        <ul class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          <li>
+            <a href="{% url 'board_of_directors' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Board of Directors
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'kmp_members' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Key Managerial Personnel (KMP)
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li class="sm:col-span-2">
+            <a href="{% url 'smp_members' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Senior Managerial Personnel (SMP)
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+
+          {% if show_committee %}
+          <li class="sm:col-span-2">
+            <a href="{% url 'committee-composition' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Committee Composition
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+
+          {% if show_appointment %}
+          <li class="sm:col-span-2">
+            <a href="{% url 'appointment-terms' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Terms of Appointment of Independent Directors
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          {% if show_familiarization %}
+          <li class="sm:col-span-2">
+            <a href="{% url 'familiarization-programs' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Familiarization Programs for Independent Directors
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          {% if show_codeofconduct %}
+          <li class="sm:col-span-2">
+            <a href="{% url 'code-of-conduct' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Code of Conduct
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          {% if show_vigil %}
+          <li class="sm:col-span-2">
+            <a href="{% url 'vigil-mechanism-whistleblower-policy' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Vigil Mechanism / Whistle Blower Policy
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          {% if show_secretarial %}
+          <li class="sm:col-span-2">
+            <a href="{% url 'secretarial-compliance' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Secretarial Compliance Report
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+          {% if show_corp_gov_report %}
+          <li class="sm:col-span-2">
+            <a href="{% url 'corporate-governance-reports' %}" onclick="setActiveMenuItem(this)"
+               class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">
+              Corporate Governance Reports
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Shareholder Information -->
+    <div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+      <button
+        @click="active = active === 'shareholder' ? null : 'shareholder'"
+        :aria-expanded="(active === 'shareholder').toString()"
+        aria-controls="panel-shareholder"
+        class="w-full px-6 py-4 flex items-center justify-between text-left group"
+      >
+        <div class="flex items-center gap-3">
+          <!-- icon kept but hidden -->
+          <span class="hidden" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm-7 16a7 7 0 0 1 14 0v1H5v-1Z"/></svg>
+          </span>
+          <span class="text-lg font-semibold text-slate-900 group-hover:text-emerald-700">Shareholder Information</span>
+        </div>
+        <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'shareholder'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      {% if show_shareholding or show_general_meetings or show_postal or show_unclaimed or show_grievance or show_rta or show_mandatory_rta or show_employee_benefit or show_odr %}
+      <div id="panel-shareholder" x-show="active === 'shareholder'" x-cloak x-transition
+           class="border-t border-slate-200 bg-slate-50/40">
+        <ul class="divide-y divide-slate-200">
+          {% if show_shareholding %}
+          <li><a href="{% url 'shareholding-pattern' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Shareholding Pattern<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          <li><a href="{% url 'general_meetings' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">General Meetings<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% if show_postal %}
+          <li><a href="{% url 'postal-ballot' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Postal Ballot<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          {% if show_unclaimed %}
+          <li><a href="{% url 'unclaimed-dividends' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Unclaimed Dividend &amp; Shares<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          {% if show_grievance %}
+          <li><a href="{% url 'investor-grievance' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Investor Grievance Redressal<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          {% if show_rta %}
+          <li><a href="{% url 'registrar_transfer_agent' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Registrar &amp; Transfer Agent (RTA) Details<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          {% if show_mandatory_rta %}
+          <li><a href="{% url 'mandatory-rta-documents' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Mandatory Documents for RTA<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          {% if show_employee_benefit %}
+          <li><a href="{% url 'employee-benefit-schemes' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Employee Benefit Schemes<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          <li><a href="#" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Investor FAQs<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% if show_odr %}
+          <li><a href="{% url 'online-dispute-resolution' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Online Dispute Resolution (ODR) Mechanism<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Regulatory Filings & Disclosures -->
+    <div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+      <button
+        @click="active = active === 'regulatory' ? null : 'regulatory'"
+        :aria-expanded="(active === 'regulatory').toString()"
+        aria-controls="panel-regulatory"
+        class="w-full px-6 py-4 flex items-center justify-between text-left group"
+      >
+        <div class="flex items-center gap-3">
+          <!-- icon kept but hidden -->
+          <span class="hidden" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v4H4zM4 10h10v10H4zM16 10h4v6h-4z"/></svg>
+          </span>
+          <span class="text-lg font-semibold text-slate-900 group-hover:text-amber-700">Regulatory Filings &amp; Disclosures</span>
+        </div>
+        <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'regulatory'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      {% if show_stock_exchange or show_subsisting_agreements or show_credit_rating or show_statements_deviation or show_offer or show_preferential or show_qib or show_statutory or show_sec or show_newspaper_publications %}
+      <div id="panel-regulatory" x-show="active === 'regulatory'" x-cloak x-transition
+           class="border-t border-slate-200 bg-slate-50/40">
+        <ul class="divide-y divide-slate-200">
+          {% if show_stock_exchange %}<li><a href="{% url 'stock_exchange_disclosures' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Stock Exchange Disclosures (Reg 30)<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_subsisting_agreements %}<li><a href="{% url 'subsisting_agreements' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Subsisting Agreements (Reg 30A)<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_credit_rating %}<li><a href="{% url 'credit_ratings' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Credit Ratings<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_statements_deviation %}<li><a href="{% url 'statements_deviation_variation' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Statements of Deviation/Variation<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_offer %}<li><a href="{% url 'offer_documents' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Offer Documents (IPO related)<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_preferential %}<li><a href="{% url 'preferential_issue_certificates' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Preferential Issue Certificates / Valuation Reports<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_qib %}<li><a href="{% url 'qib_placement_documents' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">QIB Placement Documents<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_statutory %}<li><a href="{% url 'statutory_filings' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Statutory Filings<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_sec %}<li><a href="{% url 'sec_filings' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">SEC Filings (if applicable)<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_newspaper_publications %}<li><a href="{% url 'newspaper_publications' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-amber-50 hover:text-amber-700">Newspaper Publications<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- News & Events -->
+    <div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+      <button
+        @click="active = active === 'news' ? null : 'news'"
+        :aria-expanded="(active === 'news').toString()"
+        aria-controls="panel-news"
+        class="w-full px-6 py-4 flex items-center justify-between text-left group"
+      >
+        <div class="flex items-center gap-3">
+          <!-- icon kept but hidden -->
+          <span class="hidden" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v12H4zM7 9h10v2H7zm0 4h7v2H7z"/></svg>
+          </span>
+          <span class="text-lg font-semibold text-slate-900 group-hover:text-fuchsia-700">News &amp; Events</span>
+        </div>
+        <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'news'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      {% if show_press_release or show_corp_action or show_analyst_meet or show_notices_meeting or show_changes_name %}
+      <div id="panel-news" x-show="active === 'news'" x-cloak x-transition
+           class="border-t border-slate-200 bg-slate-50/40">
+        <ul class="divide-y divide-slate-200">
+          {% if show_press_release %}<li><a href="{% url 'press_releases' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-fuchsia-50 hover:text-fuchsia-700">Press Releases<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_corp_action %}<li><a href="{% url 'corporate_actions' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-fuchsia-50 hover:text-fuchsia-700">Corporate Actions<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          <li><a href="{% url 'investor_calendar' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-fuchsia-50 hover:text-fuchsia-700">Investor Calendar<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% if show_analyst_meet %}<li><a href="{% url 'schedule_of_analyst_meets' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-fuchsia-50 hover:text-fuchsia-700">Schedule of Analyst/Institutional Investor Meets<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_notices_meeting %}<li><a href="{% url 'meeting_notices' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-fuchsia-50 hover:text-fuchsia-700">Notices of Meetings<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+          {% if show_changes_name %}<li><a href="{% url 'name_changes' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-fuchsia-50 hover:text-fuchsia-700">Changes in Name<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Company Profile & Policies -->
+    <div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+      <button
+        @click="active = active === 'company' ? null : 'company'"
+        :aria-expanded="(active === 'company').toString()"
+        aria-controls="panel-company"
+        class="w-full px-6 py-4 flex items-center justify-between text-left group"
+      >
+        <div class="flex items-center gap-3">
+          <!-- icon kept but hidden -->
+          <span class="hidden" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v8H4zM4 14h7v6H4zm9 0h7v6h-7z"/></svg>
+          </span>
+          <span class="text-lg font-semibold text-slate-900 group-hover:text-sky-700">Company Profile &amp; Policies</span>
+        </div>
+        <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'company'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <div id="panel-company" x-show="active === 'company'" x-cloak x-transition class="border-t border-slate-200 bg-slate-50/40">
+        <ul class="divide-y divide-slate-200">
+          {% if show_memorandum %}
+          <li><a href="/moa-aoa" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-700">MoA and AoA<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          {% if show_media_agreements %}
+          <li><a href="{% url 'agreements-with-media' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-700">Agreements with Media Companies<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          {% if show_public_deposits %}
+          <li><a href="{% url 'public-deposits-circular' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-700">Circular / Advertisement for Public Deposits<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+          {% endif %}
+          <li><a href="{% url 'investor_contacts' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-sky-50 hover:text-sky-700">Contact Us / Investor Contacts<svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    {% if show_policies %}
+    <!-- Statutory Policies as a full card (same size as others) -->
+    <div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+      <button
+        @click="active = active === 'policies' ? null : 'policies'"
+        :aria-expanded="(active === 'policies').toString()"
+        aria-controls="panel-policies"
+        class="w-full px-6 py-4 flex items-center justify-between text-left group"
+      >
+        <div class="flex items-center gap-3">
+          <!-- placeholder icon kept but hidden -->
+          <span class="hidden" aria-hidden="true">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4z"/></svg>
+          </span>
+        <span class="text-lg font-semibold text-slate-900 group-hover:text-blue-700">Statutory Policies</span>
+        </div>
+        <svg class="h-5 w-5 text-slate-400 transition-transform duration-200" :class="{'rotate-90': active === 'policies'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <div id="panel-policies" x-show="active === 'policies'" x-cloak x-transition class="border-t border-slate-200 bg-slate-50/40">
+        <ul class="divide-y divide-slate-200">
+          <li>
+            <a href="{% url 'policies' %}" class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              View all Statutory Policies
+              <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+<div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+  <button
+    @click="active = active === 'creditors' ? null : 'creditors'"
+    :aria-expanded="(active === 'creditors').toString()"
+    aria-controls="panel-creditors"
+    class="w-full px-6 py-4 flex items-center justify-between text-left group"
+  >
+    <div class="flex items-center gap-3">
+      <span class="hidden" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4h16v8H4zM4 14h7v6H4zm9 0h7v6h-7z"/>
+        </svg>
+      </span>
+      <span class="text-lg font-semibold text-slate-900 group-hover:text-blue-700">
+        List of Material Creditors
+      </span>
+    </div>
+    <svg class="h-5 w-5 text-slate-400 transition-transform duration-200"
+         :class="{'rotate-90': active === 'creditors'}"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+    </svg>
+  </button>
+
+  <div id="panel-creditors" x-show="active === 'creditors'" x-cloak x-transition
+       class="border-t border-slate-200 bg-slate-50/40">
+    <ul class="divide-y divide-slate-200">
+      {% for doc in material_creditor_docs %}
+        <li class="flex items-center justify-between gap-4 px-6 py-3 bg-white">
+          <!-- Title opens the PDF in a new tab -->
+          <a href="{{ doc.document.url }}" target="_blank" rel="noopener"
+             class="flex-1 text-sm text-slate-800 hover:text-blue-700 hover:underline truncate">
+            {{ doc.title }}
+          </a>
+
+          <!-- Round green download button -->
+          <a href="{% url 'material_creditor_download' doc.pk %}"
+             class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition"
+             title="Download">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+            </svg>
+          </a>
+        </li>
+      {% empty %}
+        <li class="px-6 py-3 text-sm text-slate-500">No documents uploaded yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+{% if show_ipo_av %}
+<!-- IPO – Audio Visual (only renders if at least one video exists) -->
+<div class="rounded-2xl ring-1 ring-slate-200 bg-white shadow-sm hover:shadow-md transition">
+  <button
+    @click="active = active === 'ipoav' ? null : 'ipoav'"
+    :aria-expanded="(active === 'ipoav').toString()"
+    aria-controls="panel-ipoav"
+    class="w-full px-6 py-4 flex items-center justify-between text-left group"
+  >
+    <div class="flex items-center gap-3">
+      <span class="hidden" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M4 4h16v12H4zM8 8h8v4H8zM6 18h12v2H6z"/>
+        </svg>
+      </span>
+      <span class="text-lg font-semibold text-slate-900 group-hover:text-blue-700">
+        IPO – Audio Visual
+      </span>
+    </div>
+    <svg class="h-5 w-5 text-slate-400 transition-transform duration-200"
+         :class="{'rotate-90': active === 'ipoav'}"
+         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+    </svg>
+  </button>
+
+  <div id="panel-ipoav" x-show="active === 'ipoav'" x-cloak x-transition
+       class="border-t border-slate-200 bg-slate-50/40">
+    <ul class="divide-y divide-slate-200">
+      <!-- 'View All' always if any video exists -->
+      <!-- <li>
+        <a href="{% url 'ipo_audio_visual' %}" onclick="setActiveMenuItem(this)"
+           class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          View All IPO Audio Visuals
+          <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </li> -->
+
+      {% if show_ipo_av_drhp %}
+      <li>
+        <a href="{% url 'ipo_audio_visual' %}#drhp"
+           class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          DRHP Videos
+          <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </li>
+      {% endif %}
+
+      {% if show_ipo_av_rhp %}
+      <li>
+        <a href="{% url 'ipo_audio_visual' %}#rhp"
+           class="flex items-center justify-between px-6 py-3 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          RHP Videos
+          <svg class="h-4 w-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+
+
+
+  </div>
+</section>
+{% endblock %}
+

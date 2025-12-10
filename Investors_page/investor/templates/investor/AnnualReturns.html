@@ -1,0 +1,68 @@
+{% extends 'investor/base.html' %}
+{% block content %}
+<script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<div class="max-w-5xl mx-auto px-6 py-12">
+  <div class="flex flex-wrap justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-blue-800">Annual Returns</h1>
+    <form method="get">
+      <label for="year" class="sr-only">Select Financial Year:</label>
+      <select name="year" id="year" onchange="this.form.submit()"
+              class="border border-gray-300 rounded px-4 py-2 w-48 mt-4 sm:mt-0">
+        <option value="">-- Select Year --</option>
+        {% for year in financial_years %}
+          <option value="{{ year }}" {% if year == selected_year %}selected{% endif %}>{{ year }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+
+  {% if selected_year %}
+    <div x-data="{ open: true }" class="space-y-6">
+      <div class="border-b pb-4">
+        <div class="flex justify-between items-center mb-4">
+          <p class="text-lg text-gray-800 font-semibold">Annual Return Documents</p>
+          <button @click="open = !open"
+                  class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-600 hover:bg-blue-700 transition">
+            <span class="text-white text-lg font-bold" x-text="open ? '-' : '+'"></span>
+          </button>
+        </div>
+
+        <div x-show="open"
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 transform scale-95"
+             x-transition:enter-end="opacity-100 transform scale-100"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 transform scale-100"
+             x-transition:leave-end="opacity-0 transform scale-95"
+             class="space-y-3">
+
+          {% for doc in returns %}
+            <div class="flex justify-between items-center p-4 border border-gray-200 rounded-md bg-white shadow-sm">
+              <span class="text-blue-600 font-medium truncate flex-1">{{ doc.title }}</span>
+
+              {% if doc.document %}
+                <a href="{{ doc.document.url }}" target="_blank" class="ml-4 text-sm underline text-blue-700">View</a>
+                <a href="{{ doc.document.url }}" download
+                   class="ml-2 inline-flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 shadow transition"
+                   title="Download">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+                  </svg>
+                </a>
+              {% else %}
+                <span class="ml-4 text-xs text-gray-400">No file available</span>
+              {% endif %}
+            </div>
+          {% empty %}
+            <p class="text-gray-600 italic">No Annual Return documents for this year.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p class="text-gray-500 italic mt-8">Please select a Financial Year to view Annual Returns.</p>
+  {% endif %}
+</div>
+{% endblock %}
+

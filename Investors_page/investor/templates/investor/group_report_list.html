@@ -1,0 +1,34 @@
+{% extends "investor/base.html" %}
+{% block title %}Financial Reports{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 py-10">
+  <h1 class="text-2xl font-semibold text-slate-900 mb-6">Financial Reports</h1>
+
+  {% if reports %}
+    <ul class="space-y-4">
+      {% for r in reports %}
+        <li class="flex items-center justify-between gap-4 border rounded-lg px-4 py-3 bg-white shadow-sm">
+          <!-- Title opens inline in a new tab -->
+          <a href="{{ r.document.url }}"
+             target="_blank" rel="noopener"
+             class="text-blue-700 hover:underline font-medium truncate">
+            {{ r.title }}
+          </a>
+
+          <!-- Round green download button -->
+          <a href="{% url 'group_financial_report_download' r.pk %}"
+             class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-green-400"
+             title="Download">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+            </svg>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-slate-600">No reports found.</p>
+  {% endif %}
+</section>
+{% endblock %}

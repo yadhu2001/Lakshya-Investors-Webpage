@@ -1,0 +1,111 @@
+{% extends 'investor/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- About Us Section -->
+<section class="py-16 bg-white font-montserrat">
+  <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+    <!-- Left Side: Image -->
+    <div class="relative">
+      <img src="{% static 'investor/images/about_us(investor).png' %}" alt="Students" class="w-full h-auto">
+    </div>
+
+    <!-- Right Side: Content -->
+    <div>
+      <h2 class="text-4xl font-extrabold text-blue-900 mb-6">About Us</h2>
+      <p class="text-base text-gray-700 mb-4 leading-relaxed">
+        Lakshya empowers students to be skilled professionals and helps them address all aspects of educational challenges to meet their optimal educational goals. With over a decade as educators and career advisors, we mould the careers of students to help them be competent professionals ready to enter into the ever-evolving business environment. We understand the importance and value of time and money; which is precisely why we have a team of dedicated and knowledgeable learning professionals who have profound subject-matter expertise and deliver our well-curated syllabus.
+      </p>
+      <p class="text-base text-gray-700 mb-4 leading-relaxed">
+        Our list of faculties ranges from top-rated Chartered Accountants to industry-specific trainers. We believe in equipping our students with powerful soft skills like leadership, corporate behaviour and effective exam preparation in our module so that their transition to the corporate world can be seamless. At Lakshya, yesterday's success is today's benchmark, hence we intend on providing nothing but the best. We welcome you to Lakshya to explore more and realise your dreams.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Separator -->
+<div class="border-t border-gray-200 my-8"></div>
+
+<!-- Mission, Vision & Core Values -->
+<section class="py-16 bg-gray-100 font-montserrat">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl font-extrabold text-blue-900 text-center mb-12">Our Mission, Vision & Values</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Mission Card -->
+      <div class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300 text-center">
+        <div class="flex items-center justify-center mb-4">
+          <img src="{% static 'investor/images/Mission.webp' %}" alt="Mission Icon" class="w-20 h-20">
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Mission</h3>
+        <div class="flex items-center justify-center gap-2">
+          <span class="text-yellow-500 text-xl">➤</span>
+          <p class="text-base text-gray-700 leading-relaxed text-left">A Lakshyan in every global brand.</p>
+        </div>
+      </div>
+
+      <!-- Vision Card -->
+      <div class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300 text-center">
+        <div class="flex items-center justify-center mb-4">
+          <img src="{% static 'investor/images/Vission.webp' %}" alt="Vision Icon" class="w-20 h-20">
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
+        <div class="flex items-start justify-start gap-2 text-left">
+          <span class="text-yellow-500 text-xl mt-1">➤</span>
+          <p class="text-base text-gray-700 leading-relaxed">To transform lives through affordable, quality & value-based education.</p>
+        </div>
+      </div>
+
+      <!-- Core Values Card -->
+      <div class="bg-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300 text-center">
+        <div class="flex items-center justify-center mb-4">
+          <img src="{% static 'investor/images/Our core values.webp' %}" alt="Values Icon" class="w-20 h-20">
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">Our Core Values</h3>
+        <ul class="space-y-2 text-gray-700 text-base text-left">
+        <li class="flex items-center gap-2">
+        <span class="text-yellow-500 text-xl">➤</span>
+        <span><span class="font-bold text-gray-900">P</span>assion Towards Work</span></li>
+        <li class="flex items-center gap-2">
+        <span class="text-yellow-500 text-xl">➤</span>
+        <span><span class="font-bold text-gray-900">R</span>espect for People</span></li>
+        <li class="flex items-center gap-2">
+        <span class="text-yellow-500 text-xl">➤</span>
+        <span><span class="font-bold text-gray-900">I</span>ntegrity in Every Transaction</span></li>
+        <li class="flex items-center gap-2">
+        <span class="text-yellow-500 text-xl">➤</span>
+        <span><span class="font-bold text-gray-900">D</span>edication for Results</span></li>
+        <li class="flex items-center gap-2">
+        <span class="text-yellow-500 text-xl">➤</span>
+        <span><span class="font-bold text-gray-900">E</span>mpowerment for Development</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW SECTION: What Do We Do -->
+<section class="py-16 bg-white font-montserrat">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-extrabold text-blue-900 mb-4">What Do We Do?</h2>
+    <p class="text-gray-700 mb-6 leading-relaxed">
+      We bring high-quality education from industry-expert faculties and foster the aspirations of young and dynamic individuals to make them certain of a professional career in finance and accounting.
+    </p>
+    <ul class="space-y-3 text-gray-800 text-base list-none">
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Largest Educational Brand for Professional Commerce courses like ACCA, CA, CMA USA, CMA IND & CS</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>ACCA Platinum Approved Learning Partner</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Expert training from efficient faculties</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Offline, Online, & Hybrid classes for flexible learning</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>An official CBE Center for ACCAexams</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>One-to-one Mentorship Support</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Global Reach with International Campus in Dubai</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Dedicated online teaching studios</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Adaptive and Customised learning platform with a progressive curriculum</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Centres with state-of-the-art infrastructure and engaging learning environment</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Residential facilities for both male and female students</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Six student welfare clubs fostering a vibrant community spirit</span></li>
+  <li class="flex items-start gap-2"><span class="text-yellow-500 text-lg mt-1">➤</span> <span>Regular mock exams are conducted, with updates conveniently delivered via SMS & emails</span></li>
+</ul>
+  </div>
+</section>
+{% endblock %}

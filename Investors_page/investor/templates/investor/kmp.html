@@ -1,0 +1,31 @@
+
+{% extends 'investor/base.html' %}
+{% load static %}
+
+{% block title %}Key Managerial Personnel | L Investor Hub{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 py-12">
+  <h2 class="text-3xl md:text-4xl font-semibold text-center text-gray-900 mb-12 font-montserrat">
+    Key Managerial Personnel (KMP)
+  </h2>
+
+  <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    {% for member in members %}
+      <a href="{% url 'kmp_member_detail' slug=member.slug %}" class="flex flex-col items-center text-center hover:scale-105 transition-transform duration-200 cursor-pointer group">
+        <div class="w-full h-72 overflow-hidden rounded-md shadow-md group-hover:shadow-lg">
+          {% if member.photo %}
+            <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="object-cover w-full h-full transition duration-300 ease-in-out group-hover:scale-105">
+          {% else %}
+            <div class="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">No Image</div>
+          {% endif %}
+        </div>
+        <h3 class="mt-4 text-lg font-semibold text-gray-900 font-montserrat">{{ member.name }}</h3>
+        <p class="text-sm text-gray-600 font-montserrat">{{ member.designation }}</p>
+      </a>
+    {% empty %}
+      <p class="col-span-full text-center text-gray-500">No KMP members found.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

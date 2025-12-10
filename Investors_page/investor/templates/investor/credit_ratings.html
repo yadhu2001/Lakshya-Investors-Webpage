@@ -1,0 +1,54 @@
+{% extends 'investor/base.html' %}
+
+{% block content %}
+<script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<div class="max-w-4xl mx-auto px-6 py-12">
+  <h1 class="text-3xl font-bold text-blue-800 mb-10">{{ page_title }}</h1>
+
+  <div x-data="{ open: null }" class="space-y-6">
+    {% for section, docs in grouped_docs.items %}
+      <div class="border-b pb-4">
+        <!-- Section heading with toggle -->
+        <div class="flex justify-between items-center flex-wrap gap-4">
+          <p class="text-lg text-gray-800 font-semibold flex-1 min-w-0">{{ section }}</p>
+          <button
+            @click="open === '{{ forloop.counter }}' ? open = null : open = '{{ forloop.counter }}'"
+            class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 shadow flex items-center justify-center transition duration-300 focus:outline-none">
+            <span class="text-white text-lg font-bold" x-text="open === '{{ forloop.counter }}' ? '-' : '+'"></span>
+          </button>
+        </div>
+
+        <!-- Documents dropdown -->
+        <div x-show="open === '{{ forloop.counter }}'"
+             x-transition:enter="transition ease-out duration-600"
+             x-transition:enter-start="opacity-0 transform scale-95"
+             x-transition:enter-end="opacity-100 transform scale-100"
+             x-transition:leave="transition ease-in duration-500"
+             x-transition:leave-start="opacity-100 transform scale-100"
+             x-transition:leave-end="opacity-0 transform scale-95"
+             class="mt-4 space-y-3">
+          {% for doc in docs %}
+            <div class="flex flex-wrap items-center gap-4 justify-between w-full bg-white p-4 rounded shadow">
+              <a href="{{ doc.document.url }}" target="_blank" class="text-blue-600 hover:underline break-all flex-1 min-w-0">
+                {{ doc.title }}
+              </a>
+              <a href="{{ doc.document.url }}" download
+                 class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition duration-300"
+                 title="Download">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+                </svg>
+              </a>
+            </div>
+          {% empty %}
+            <p class="text-gray-600 italic">No documents uploaded for this section yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-gray-600 italic">No documents uploaded yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

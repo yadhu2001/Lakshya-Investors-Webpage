@@ -1,0 +1,151 @@
+{% extends 'investor/base.html' %}
+
+{% block title %}IPO – Audio Visual | learnfluenceedu{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12">
+  <h1 class="text-3xl font-bold text-blue-800 mb-8">IPO – Audio Visual</h1>
+
+  {# ============ DRHP ============ #}
+  {% with drhp_en=grouped.DRHP.EN drhp_hi=grouped.DRHP.HI %}
+    {% if drhp_en or drhp_hi %}
+      <section id="drhp" class="mb-12">
+        <div class="grid grid-cols-1 {% if drhp_en and drhp_hi %}md:grid-cols-2{% endif %} gap-8 items-start">
+
+          {% if drhp_en %}
+            <div class="space-y-4">
+              <div class="inline-block px-3 py-1 rounded bg-blue-100 text-blue-700 font-semibold text-lg">
+                DRHP English
+              </div>
+
+              <div class="space-y-6">
+                {% for v in drhp_en %}
+                  <article class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm overflow-hidden">
+                    <div class="relative w-full" style="padding-top:56.25%">
+                      <video
+                        controls
+                        preload="metadata"
+                        class="absolute inset-0 w-full h-full object-contain rounded-b-2xl"
+                        {% if v.poster %}poster="{{ v.poster.url }}"{% endif %}
+                      >
+                        <source src="{{ v.video.url }}" type="video/mp4">
+                        {% if v.captions_vtt %}
+                          <track kind="captions" src="{{ v.captions_vtt.url }}" srclang="en" label="English Captions">
+                        {% endif %}
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if drhp_hi %}
+            <div class="space-y-4">
+              <div class="inline-block px-3 py-1 rounded bg-blue-100 text-blue-700 font-semibold text-lg">
+                DRHP Hindi
+              </div>
+
+              <div class="space-y-6">
+                {% for v in drhp_hi %}
+                  <article class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm overflow-hidden">
+                    <div class="relative w-full" style="padding-top:56.25%">
+                      <video
+                        controls
+                        preload="metadata"
+                        class="absolute inset-0 w-full h-full object-contain rounded-b-2xl"
+                        {% if v.poster %}poster="{{ v.poster.url }}"{% endif %}
+                      >
+                        <source src="{{ v.video.url }}" type="video/mp4">
+                        {% if v.captions_vtt %}
+                          <track kind="captions" src="{{ v.captions_vtt.url }}" srclang="hi" label="Hindi Captions">
+                        {% endif %}
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+      </section>
+    {% endif %}
+  {% endwith %}
+
+  {# ============ RHP ============ #}
+  {% with rhp_en=grouped.RHP.EN rhp_hi=grouped.RHP.HI %}
+    {% if rhp_en or rhp_hi %}
+      <section id="rhp" class="mb-6">
+        <div class="grid grid-cols-1 {% if rhp_en and rhp_hi %}md:grid-cols-2{% endif %} gap-8 items-start">
+
+          {% if rhp_en %}
+            <div class="space-y-4">
+              <div class="inline-block px-3 py-1 rounded bg-blue-100 text-blue-700 font-semibold text-lg">
+                RHP English
+              </div>
+
+              <div class="space-y-6">
+                {% for v in rhp_en %}
+                  <article class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm overflow-hidden">
+                    <div class="relative w-full" style="padding-top:56.25%">
+                      <video
+                        controls
+                        preload="metadata"
+                        class="absolute inset-0 w-full h-full object-contain rounded-b-2xl"
+                        {% if v.poster %}poster="{{ v.poster.url }}"{% endif %}
+                      >
+                        <source src="{{ v.video.url }}" type="video/mp4">
+                        {% if v.captions_vtt %}
+                          <track kind="captions" src="{{ v.captions_vtt.url }}" srclang="en" label="English Captions">
+                        {% endif %}
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if rhp_hi %}
+            <div class="space-y-4">
+              <div class="inline-block px-3 py-1 rounded bg-blue-100 text-blue-700 font-semibold text-lg">
+                RHP Hindi
+              </div>
+
+              <div class="space-y-6">
+                {% for v in rhp_hi %}
+                  <article class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm overflow-hidden">
+                    <div class="relative w-full" style="padding-top:56.25%">
+                      <video
+                        controls
+                        preload="metadata"
+                        class="absolute inset-0 w-full h-full object-contain rounded-b-2xl"
+                        {% if v.poster %}poster="{{ v.poster.url }}"{% endif %}
+                      >
+                        <source src="{{ v.video.url }}" type="video/mp4">
+                        {% if v.captions_vtt %}
+                          <track kind="captions" src="{{ v.captions_vtt.url }}" srclang="hi" label="Hindi Captions">
+                        {% endif %}
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+      </section>
+    {% endif %}
+  {% endwith %}
+
+  {% if not grouped.DRHP.EN and not grouped.DRHP.HI and not grouped.RHP.EN and not grouped.RHP.HI %}
+    <p class="text-slate-600">No IPO Audio Visual videos are available right now.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'investor/base.html' %}
+
+{% block content %}
+<script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<div class="bg-[#f9f9f9] py-16 px-6 md:px-20">
+  <h2 class="text-3xl font-bold text-[#003366] mb-10">{{ page_title }}</h2>
+
+  {% for section, docs in grouped_docs.items %}
+  <!-- Section row with dropdown -->
+  <div class="mb-6 border-b border-gray-200" x-data="{ open: false }">
+    <div class="flex items-center justify-between py-6 cursor-pointer" @click="open = !open">
+      <div>
+        <p class="text-lg font-semibold text-[#003366]">{{ section }}</p>
+        <p class="text-gray-600 text-base">
+          ({{ docs|length }} document{{ docs|length|pluralize }})
+        </p>
+      </div>
+      <button
+        class="w-10 h-10 rounded-full bg-[#2563eb] flex items-center justify-center shadow focus:outline-none">
+        <span class="text-white text-xl font-bold" x-text="open ? '-' : '+'"></span>
+      </button>
+    </div>
+
+    <div x-show="open" x-transition class="space-y-4 pb-4">
+      {% for doc in docs %}
+      <div class="bg-white p-4 rounded shadow">
+        <div class="flex items-center justify-between gap-4">
+          <a href="{{ doc.document.url }}" target="_blank" class="text-blue-700 hover:underline break-words flex-1 min-w-0">
+            {{ doc.title }}
+          </a>
+          <a href="{{ doc.document.url }}" download
+            class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition duration-300"
+            title="Download">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      {% empty %}
+      <p class="text-gray-600 italic">No documents uploaded for this section yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-gray-600 italic">No notices uploaded yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

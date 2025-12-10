@@ -1,0 +1,54 @@
+{% for doc in docs %}
+<div class="p-4 bg-gray-50 rounded shadow flex flex-col gap-4 w-full">
+  {% if doc.event_name %}
+  <div>
+    <p class="font-semibold text-gray-700">Event:</p>
+    <p class="text-gray-900">{{ doc.event_name }}</p>
+  </div>
+  {% endif %}
+  {% if doc.event_datetime_info %}
+  <div>
+    <p class="font-semibold text-gray-700">Event Details:</p>
+    <p class="text-gray-900">{{ doc.event_datetime_info }}</p>
+  </div>
+  {% endif %}
+
+  <div>
+    <p class="font-semibold text-gray-700">Main Document:</p>
+    <div class="flex items-center justify-between gap-4 border-t py-2">
+      <a href="{{ doc.document.url }}" target="_blank" class="text-blue-600 hover:underline break-all flex-1 min-w-0">
+        {{ doc.title }}
+      </a>
+      <a href="{{ doc.document.url }}" download
+         class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition duration-300"
+         title="Download">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  {% if doc.supporting_files.all %}
+  <div>
+    <p class="font-semibold text-gray-700">Supporting Files:</p>
+    {% for file in doc.supporting_files.all %}
+    <div class="flex items-center justify-between gap-4 border-t py-2">
+      <a href="{{ file.file.url }}" target="_blank" class="text-blue-600 hover:underline break-all flex-1 min-w-0">
+        {{ file.file.name }}
+      </a>
+      <a href="{{ file.file.url }}" download
+         class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition duration-300"
+         title="Download">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+        </svg>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% empty %}
+<p class="text-gray-600 italic">No records uploaded for this section yet.</p>
+{% endfor %}

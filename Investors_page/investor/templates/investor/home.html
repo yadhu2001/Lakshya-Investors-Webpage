@@ -1,0 +1,624 @@
+{% extends 'investor/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Poppins:wght@300;400;600;700&display=swap');
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+  
+  :root {
+    --primary-blue: #1a4b8c;
+    --secondary-blue: #2c6cbf;
+    --accent-gold: #d4af37;
+    --light-bg: #f8f9fa;
+    --dark-text: #2d3748;
+    --light-text: #4a5568;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  body { font-family: 'Poppins', sans-serif; color: var(--dark-text); background-color: #f0f2f5; }
+  .font-montserrat { font-family: 'Montserrat', sans-serif; }
+  .font-poppins { font-family: 'Poppins', sans-serif; }
+  .thick { font-weight: 800; }
+  
+  .active-menu-item { 
+    background-color: rgba(26, 75, 140, 0.1); 
+    color: var(--primary-blue); 
+    font-weight: 600; 
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .active-menu-item:hover { transform: scale(1.05); }
+
+  /* Hero Section */
+  .hero-section {
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    position: relative; overflow: hidden; min-height: 85vh;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1);
+  }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)); z-index: 1; }
+  .hero-content { z-index: 2; text-align: center; color: white; animation: fadeInUp 1.2s ease-out; max-width: 85%; }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+  .hero-badge { display: inline-block; background: rgba(212, 175, 55, 0.9); color: var(--primary-blue); padding: 0.5rem 1.5rem; border-radius: 30px; font-weight: 600; margin-bottom: 1.5rem; font-size: 0.9rem; box-shadow: var(--shadow); }
+
+  /* Sections */
+  .content-section { padding: 5rem 0; position: relative; }
+  .about-section { background: linear-gradient(135deg, #e8f4f8 0%, #d4e7f0 50%, #c2d9e9 100%); position: relative; overflow: hidden; }
+  .about-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: 
+      radial-gradient(circle at 20% 80%, rgba(26, 75, 140, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(44, 108, 191, 0.05) 0%, transparent 50%);
+    z-index: 0; }
+  .section-white { background-color: var(--white); }
+  .section-accent { background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: white; }
+  .section-title { text-align: center; margin-bottom: 3rem; position: relative; }
+  .section-title h2 { font-size: 2.5rem; font-weight: 700; color: var(--primary-blue); margin-bottom: 1rem; }
+  .section-title.section-title-light h2 { color: white; }
+  .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--accent-gold); border-radius: 2px; }
+  .section-title.section-title-light::after { background: white; }
+  .section-subtitle { font-size: 1.2rem; color: var(--light-text); max-width: 700px; margin: 0 auto; }
+  .section-subtitle.section-subtitle-light { color: rgba(255, 255, 255, 0.9); }
+  .about-content { position: relative; z-index: 1; }
+  .about-text { font-size: 1.1rem; line-height: 1.8; margin-bottom: 2rem; text-align: center; }
+
+  /* Course marquee */
+  .course-marquee-container { position: relative; overflow: hidden; margin: 3rem 0; padding: 1.25rem 0; }
+  .course-marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+  .course-marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { 0% { transform: translateX(0);} 100% { transform: translateX(-50%);} }
+
+  .course-card {
+    background: var(--white);
+    border-radius: 14px; padding: .9rem 1rem; box-shadow: var(--shadow);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display: flex; align-items: center; justify-content: center; text-align:center;
+    width: clamp(120px, 18vw, 160px); min-height: clamp(90px, 16vw, 120px);
+    margin: 0 .85rem; border: 1px solid rgba(26, 75, 140, 0.12); position: relative; overflow: hidden;
+  }
+  .course-title { font-weight: 700; color: var(--primary-blue); font-size: .95rem; }
+
+  /* Lakshya */
+  .lakshya-section { position: relative; overflow: hidden; padding: 3rem 0 !important; }
+  .lakshya-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.1), transparent); z-index: 0; }
+  .lakshya-card { background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-lg); transition: transform .4s ease, box-shadow .4s ease; position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; border-left: 5px solid var(--accent-gold); overflow: hidden; }
+  .lakshya-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); }
+  .lakshya-text { font-size: 1rem; line-height: 1.7; margin-bottom: 1.5rem; text-align: justify; }
+  .lakshya-two-col { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: start; }
+  .lakshya-card .lakshya-text{ font-size: 1.15rem; line-height: 1.9; text-align: left; }
+  .lakshya-one-col { display: block; }
+  .lakshya-one-col .lakshya-col { max-width: 900px; margin: 0 auto; }
+  .lakshya-two-col .lakshya-col { max-width: 680px; }
+  .ambassador-wrap { text-align: center; }
+  .ambassador-img { width: 100%; max-width: 420px; height: auto; object-fit: contain; filter: drop-shadow(0 10px 22px rgba(0,0,0,.16)); margin: 20px auto 0; }
+
+  /* Leadership & Business cards */
+  .leadership-section { margin-top: 2rem; padding: 1.25rem; background: #f5f8ff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.05); border-left: 6px solid var(--secondary-blue); }
+  .leadership-flex { display:flex; gap:1.25rem; align-items:flex-start; flex-wrap: wrap; }
+  .leadership-photo { max-width: 140px; border-radius: 10px; display:block; box-shadow: var(--shadow); }
+  .leadership-name { font-weight:700; font-size:1.125rem; margin-bottom:0.25rem; color: var(--primary-blue); }
+  .leadership-role { color:#777; margin-bottom:0.75rem; }
+  .leadership-message { line-height: 1.8; }
+
+  .business-card { margin-top: 2rem; padding: 1.25rem; background: #fff9f0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,.05); border-left: 6px solid var(--accent-gold); }
+
+  .card-header{ display:flex; align-items:center; gap:.6rem; margin:.25rem 0 1rem; }
+  .card-header .management-title{ margin:0; }
+  .section-chip{ display:inline-flex; align-items:center; gap:.35rem; font-size:.72rem; font-weight:700; letter-spacing:.02em; padding:.3rem .55rem; border-radius:999px; text-transform:uppercase; color:#0f2c5c; background: rgba(26,75,140,.12); }
+  .business-card .section-chip{ color:#6b4b00; background: rgba(212,175,55,.18); }
+
+  .lakshya-card .management-section { padding: 1.25rem; border-radius: 14px; background: linear-gradient(135deg, #f5f7fa, #e4e8f0); }
+  .lakshya-card .management-title { font-size: 1.25rem; }
+  .lakshya-card .management-card { max-width: 160px; }
+  .lakshya-card .management-img { width: 110px; height: 110px; border: 3px solid var(--accent-gold); }
+  .lakshya-card .management-name { font-size: 0.95rem; }
+  .lakshya-card .management-role { font-size: 0.8rem; }
+
+  .management-section { padding: 2rem 0; border-radius: 16px; margin-top: 2rem; }
+  .management-title { text-align: center; font-size: 1.5rem; font-weight: 600; color: var(--primary-blue); margin-bottom: 1.5rem; }
+  .management-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .management-card { text-align: center; max-width: 200px; }
+  .management-img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--accent-gold); box-shadow: var(--shadow); transition: transform 0.3s ease; }
+  .management-img:hover { transform: scale(1.05); }
+  .management-name { font-weight: 600; margin-top: 0.8rem; color: var(--dark-text); }
+  .management-role { font-size: 0.9rem; color: var(--light-text); }
+
+  /* Features */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; text-align: center; }
+  .feature-card { background: var(--white); border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; align-items: center; }
+  .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .feature-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; color: white; font-size: 2rem; }
+  .feature-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary-blue); }
+  .feature-text { line-height: 1.6; color: var(--light-text); }
+
+  /* Branches */
+  .branches-section { padding: 5rem 0; position: relative; background: linear-gradient(135deg, #eef4ff 0%, #dce9f8 50%, #f5f9ff 100%); }
+  .branches-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 20% 25%, rgba(26,75,140,.08), transparent 45%), radial-gradient(circle at 80% 70%, rgba(212,175,55,.09), transparent 50%); z-index: 0; }
+  .branches-section .section-title, .branches-grid, .branches-note { position: relative; z-index: 1; }
+  .branches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; margin: 3rem 0; }
+  .branch-card { background: var(--white); border-radius: 10px; padding: 1.2rem 1rem; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
+  .branch-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .branch-icon { color: var(--primary-blue); font-size: 1.2rem; }
+
+  /* Celebrations preview */
+  .celebrations-section { background: #f9fafc; padding: 4rem 0; }
+  .celebrations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
+  .celebration-card { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease; background: var(--white); }
+  .celebration-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+  /* Buttons */
+  .btn-primary { background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); color: white; padding: 12px 30px; border-radius: 30px; font-weight: 600; border: none; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; box-shadow: var(--shadow); }
+  .btn-primary i { margin-right: .35rem; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); color: white; }
+  .btn-outline { background: transparent; color: var(--primary-blue); padding: 12px 30px; border-radius: 30px; font-weight: 600; border: 2px solid var(--primary-blue); cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+  .btn-outline:hover { background: var(--primary-blue); color: white; transform: translateY(-3px); box-shadow: var(--shadow); }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .lakshya-two-col { grid-template-columns: 1fr; }
+    .lakshya-card .lakshya-text { text-align: left; }
+    .ambassador-img{ margin-top: 12px; max-width: 360px; }
+    .leadership-photo { max-width: 220px; }
+  }
+  @media (max-width: 768px) {
+    .hero-content h1 { font-size: 2rem; }
+    .section-title h2 { font-size: 2rem; }
+  }
+</style>
+
+{% if hero %}
+<section class="hero-section"
+  {% if hero.background_image %}
+    style="background-image: linear-gradient(135deg, rgba(26, 75, 140, 0.85), rgba(44, 108, 191, 0.85)), url('{{ hero.background_image.url }}');"
+  {% endif %}
+>
+  <div class="hero-overlay"></div>
+  <div class="hero-content max-w-7xl mx-auto px-6">
+    {% if hero.badge_text %}
+      <div class="hero-badge">
+        <i class="fas fa-graduation-cap mr-2"></i>{{ hero.badge_text }}
+      </div>
+    {% endif %}
+    {% if hero.headline %}
+      <h1 class="text-4xl md:text-6xl font-extrabold font-montserrat mb-6 tracking-tight">
+        {{ hero.headline }}
+      </h1>
+    {% endif %}
+    {% if hero.subheadline %}
+      <p class="text-xl md:text-2xl font-poppins max-w-3xl mx-auto mb-8">
+        {{ hero.subheadline }}
+      </p>
+    {% endif %}
+    {% if hero.cta_text and hero.cta_href %}
+      <a href="{{ hero.cta_href }}" class="btn-primary pulse">
+        <i class="fas fa-arrow-down"></i>{{ hero.cta_text }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+
+{% if about_learnfluence %}
+<section id="about" class="content-section about-section">
+  <div class="max-w-7xl mx-auto px-6 about-content">
+    <div class="section-title">
+      {% if about_learnfluence.title %}
+        <h2>{{ about_learnfluence.title }}</h2>
+      {% endif %}
+      {% if about_learnfluence.subtitle %}
+        <p class="section-subtitle">{{ about_learnfluence.subtitle }}</p>
+      {% endif %}
+    </div>
+    
+    {% if about_learnfluence.paragraph_1 %}
+      <div class="about-text animated-item">
+        {{ about_learnfluence.paragraph_1 }}
+      </div>
+    {% endif %}
+    
+    {% if courses %}
+    <div class="course-marquee-container animated-item">
+      <div class="course-marquee">
+        {% for course in courses %}
+          <div class="course-card"><div class="course-title">{{ course.title }}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    
+    {% if about_learnfluence.paragraph_2 %}
+      <div class="about-text animated-item">
+        {{ about_learnfluence.paragraph_2 }}
+      </div>
+    {% endif %}
+    
+    {% if about_learnfluence.paragraph_3 %}
+      <div class="about-text animated-item">
+        {{ about_learnfluence.paragraph_3 }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+
+<section class="content-section section-accent">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-title section-title-light">
+      <h2>Our Mission & Vision</h2>
+      <p class="section-subtitle section-subtitle-light">Comprehensive educational services for aspiring professionals</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card animated-item">
+        <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+        <h3 class="feature-title">Vision</h3>
+        <p class="feature-text">To be the most trusted and impactful EdTech leader nurturing the next generation of commerce professionals who will drive the future of business and finance.</p>
+      </div>
+      
+      <div class="feature-card animated-item">
+        <div class="feature-icon"><i class="fas fa-globe"></i></div>
+        <h3 class="feature-title">Mission </h3>
+        <p class="feature-text">Our mission is to democratize quality education through cutting-edge technology, expert-led content, and personalized learning experiences, enabling students to unlock their full potential and achieve career success.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% if about_lakshya %}
+<section class="content-section lakshya-section section-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-title">
+      {% if about_lakshya.title %}
+        <h2>{{ about_lakshya.title }}</h2>
+      {% endif %}
+      {% if about_lakshya.subtitle %}
+        <p class="section-subtitle">{{ about_lakshya.subtitle }}</p>
+      {% endif %}
+    </div>
+    
+    <div class="lakshya-card animated-item">
+      <div class="{% if about_lakshya.ambassador_image %}lakshya-two-col{% else %}lakshya-one-col{% endif %}">
+        <div class="lakshya-col">
+          {% if about_lakshya.body %}
+            <p class="lakshya-text">
+              {{ about_lakshya.body|default_if_none:""|linebreaks }}
+            </p>
+          {% endif %}
+
+          {% if about_lakshya.leader_name or about_lakshya.leader_message or about_lakshya.leader_photo %}
+          <div class="leadership-section mt-8">
+            <div class="card-header">
+              <span class="section-chip"><i class="fa-solid fa-user-tie"></i> Leadership</span>
+              <h3 class="management-title">Leadership Message</h3>
+            </div>
+
+            <div class="leadership-flex">
+              {% if about_lakshya.leader_photo %}
+                <div class="leadership-photo-wrap">
+                  <img src="{{ about_lakshya.leader_photo.url }}"
+                       alt="{{ about_lakshya.leader_photo_alt|default:'Leader Photo' }}"
+                       class="leadership-photo">
+                </div>
+              {% endif %}
+
+              <div class="leadership-copy">
+                {% if about_lakshya.leader_name %}
+                  <div class="leadership-name">{{ about_lakshya.leader_name }}</div>
+                {% endif %}
+                {% if about_lakshya.leader_designation %}
+                  <div class="leadership-role">{{ about_lakshya.leader_designation }}</div>
+                {% endif %}
+                {% if about_lakshya.leader_message %}
+                  <div class="leadership-message">
+                    {{ about_lakshya.leader_message|linebreaks }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+          {% if about_lakshya.business_overview %}
+          <div class="business-card mt-10">
+            <div class="card-header">
+              <span class="section-chip"><i class="fa-solid fa-briefcase"></i> Business</span>
+              <h3 class="management-title">Business Overview</h3>
+            </div>
+            <div class="business-overview-text">
+              {{ about_lakshya.business_overview|linebreaks }}
+            </div>
+          </div>
+          {% endif %}
+
+          {% if about_lakshya.button_text and about_lakshya.button_href %}
+            <div class="text-left" style="margin: 1rem 0 0;">
+              <a href="{{ about_lakshya.button_href }}" class="btn-primary" target="_blank" rel="noopener">
+                <i class="fas fa-globe" aria-hidden="true"></i>{{ about_lakshya.button_text }}
+              </a>
+            </div>
+          {% endif %}
+
+          {% if about_lakshya.show_leadership_grid and leaders %}
+          <div class="management-section mt-10">
+            <h3 class="management-title">Our Leadership</h3>
+            <div class="management-grid">
+              {% for m in leaders %}
+                <div class="management-card">
+                  {% if m.photo %}
+                    <img src="{{ m.photo.url }}" alt="{{ m.name }}" class="management-img">
+                  {% endif %}
+                  <div class="management-name">{{ m.name }}</div>
+                  {% if m.role %}
+                    <div class="management-role">{{ m.role }}</div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if about_lakshya.ambassador_image %}
+        <div class="ambassador-wrap">
+          <img src="{{ about_lakshya.ambassador_image.url }}"
+               alt="{{ about_lakshya.ambassador_alt }}"
+               class="ambassador-img">
+        </div>
+        {% endif %}
+      </div>      
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ====== NEWS & ARTICLE (NEW SECTION) ====== -->
+{% if news_article %}
+<section class="content-section section-white">
+  <style>
+    .na-intro{
+      max-width: 1100px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+      border-radius: 16px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .na-intro-grid{
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 0;
+    }
+    .na-intro-img{
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .na-intro-body{
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .na-intro-title{ font-size: 1.75rem; font-weight: 700; color: var(--primary-blue); margin-bottom: .6rem; }
+    .na-intro-text{ color: var(--light-text); line-height: 1.7; }
+    .na-intro-actions{ margin-top: 1rem; }
+    .na-intro-actions .btn-primary{ padding: 10px 22px; border-radius: 999px; }
+
+    @media (max-width: 900px){
+      .na-intro-grid{ grid-template-columns: 1fr; }
+      .na-intro-img{ height: 280px; }
+    }
+  </style>
+
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-title">
+      <h2>News &amp; Article</h2>
+      {# Optional subtitle from admin, if you add one later #}
+      {# <p class="section-subtitle"> {{ news_article.subtitle }} </p> #}
+    </div>
+
+    <div class="na-intro">
+      <div class="na-intro-grid">
+        {% if news_article.link_url %}
+          <a href="{{ news_article.link_url }}" target="_blank" rel="noopener" aria-label="Open article">
+            {% if news_article.image %}
+              <img class="na-intro-img" src="{{ news_article.image.url }}" alt="{{ news_article.title|default:'Article image' }}">
+            {% else %}
+              <img class="na-intro-img" src="{% static 'img/placeholder-wide.jpg' %}" alt="Article image">
+            {% endif %}
+          </a>
+        {% else %}
+          {% if news_article.image %}
+            <img class="na-intro-img" src="{{ news_article.image.url }}" alt="{{ news_article.title|default:'Article image' }}">
+          {% else %}
+            <img class="na-intro-img" src="{% static 'img/placeholder-wide.jpg' %}" alt="Article image">
+          {% endif %}
+        {% endif %}
+
+        <div class="na-intro-body">
+          {% if news_article.title %}
+            <div class="na-intro-title">{{ news_article.title }}</div>
+          {% endif %}
+
+          {% if news_article.description %}
+            <div class="na-intro-text">
+              {{ news_article.description|linebreaks }}
+            </div>
+          {% endif %}
+
+          {% if news_article.link_url %}
+            <div class="na-intro-actions">
+              <a href="{{ news_article.link_url }}" target="_blank" rel="noopener" class="btn-primary">
+                <i class="fa-solid fa-up-right-from-square"></i>
+                {{ news_article.link_text|default:"Read full article" }}
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+<!-- ====== END NEWS & ARTICLE ====== -->
+
+<!-- ====== GALLERY SECTION (UPDATED) ====== -->
+<section class="news-articles-section">
+  <style>
+    .news-articles-section { background: #f9fafc; padding: 4rem 0; }
+    .na-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin:2rem 0; }
+    .na-card{ border-radius:14px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.08); background:#fff; cursor:zoom-in; transition:transform .25s ease, box-shadow .25s ease; }
+    .na-card:hover{ transform:translateY(-4px); box-shadow:0 10px 18px rgba(0,0,0,.12); }
+    .na-card img{ width:100%; height:220px; object-fit:cover; display:block; }
+    .na-title{ padding:.6rem .9rem; font-weight:600; color:#1a4b8c; border-top:1px solid #eef2f7; }
+    @media (max-width: 1024px){ .na-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media (max-width: 640px){ .na-grid{ grid-template-columns:1fr; } .na-card img{ height:200px; } }
+
+    /* Lightbox */
+    .na-lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.9); display: none; }
+    .na-lightbox.active { display: grid; place-items: center; }
+    .na-stage { position: relative; width: 95vw; height: 92vh; background:#111; border-radius: 10px; overflow: hidden; }
+    .na-canvas { width: 100%; height: 100%; display: grid; place-items: center; cursor: grab; }
+    .na-img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; user-select: none; -webkit-user-drag: none; }
+    .na-topbar { position: absolute; top: 8px; right: 12px; display:flex; gap:.5rem; }
+    .na-close { background: transparent; color:#fff; font-size: 1.8rem; border:0; cursor:pointer; }
+    .na-link, .na-dl { background:#374151; color:#fff; text-decoration:none; padding:.35rem .6rem; border-radius:8px; font-size:.9rem; }
+    .na-controls { position: absolute; left: 50%; transform: translateX(-50%); bottom: 14px; display:flex; gap:.5rem; background: rgba(0,0,0,.5); padding:.4rem .6rem; border-radius: 999px; }
+    .na-btn { background:#1f6feb; color:#fff; border:0; border-radius:999px; padding:.45rem .7rem; font-size:.95rem; cursor:pointer; }
+    .na-btn.secondary { background:#374151; }
+  </style>
+
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <div class="section-title">
+      <h2>Gallery</h2>
+    </div>
+
+    <div class="na-grid">
+      {% for img in gallery_preview|slice:":3" %}
+        <div class="na-card" data-na-full="{{ img.image.url }}" data-na-title="{{ img.title|default:'Article' }}">
+          <img src="{{ img.image.url }}" alt="{{ img.title|default:'Gallery image' }}">
+          {% if img.title %}
+            <div class="na-title">{{ img.title }}</div>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p>No images yet — add some in the Gallery admin.</p>
+      {% endfor %}
+    </div>
+
+    <div class="mt-8">
+      <a href="{% url 'gallery' %}" class="btn-primary">
+        <i class="fas fa-images"></i> View All in Gallery
+      </a>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="naLightbox" class="na-lightbox" aria-hidden="true">
+    <div class="na-stage" role="dialog" aria-modal="true" aria-label="News & Article viewer">
+      <div class="na-topbar">
+        <a id="naOpenNew" class="na-link" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        <a id="naDownload" class="na-dl" href="#" download>Download</a>
+        <button id="naClose" class="na-close" aria-label="Close">✕</button>
+      </div>
+      <div id="naCanvas" class="na-canvas">
+        <img id="naImg" class="na-img" src="" alt="Full view">
+      </div>
+      <div class="na-controls">
+        <button id="naZoomOut" class="na-btn secondary">–</button>
+        <button id="naZoomReset" class="na-btn secondary">Reset</button>
+        <button id="naZoomIn" class="na-btn">+</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const lb = document.getElementById('naLightbox');
+      const img = document.getElementById('naImg');
+      const canvas = document.getElementById('naCanvas');
+      const aNew = document.getElementById('naOpenNew');
+      const aDl = document.getElementById('naDownload');
+      const btnClose = document.getElementById('naClose');
+      const zIn = document.getElementById('naZoomIn');
+      const zOut = document.getElementById('naZoomOut');
+      const zReset = document.getElementById('naZoomReset');
+
+      let scale = 1, pos = {x:0,y:0}, dragging = false, start = {x:0,y:0};
+
+      function apply(){ img.style.transform = `translate(${pos.x}px, ${pos.y}px) scale(${scale})`; }
+      function open(src, title){
+        img.src = src; img.alt = title || 'Full view';
+        aNew.href = src; aDl.href = src;
+        scale = 1; pos = {x:0,y:0}; apply();
+        lb.classList.add('active'); lb.setAttribute('aria-hidden','false');
+      }
+      function close(){ lb.classList.remove('active'); lb.setAttribute('aria-hidden','true'); img.src=''; }
+
+      document.querySelectorAll('.na-card').forEach(card=>{
+        card.addEventListener('click', ()=>{ open(card.getAttribute('data-na-full'), card.getAttribute('data-na-title')); });
+      });
+
+      btnClose.addEventListener('click', close);
+      lb.addEventListener('click', (e)=>{ if(e.target===lb) close(); });
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && lb.classList.contains('active')) close(); });
+
+      zIn.addEventListener('click', ()=>{ scale = Math.min(scale+0.2, 6); apply(); });
+      zOut.addEventListener('click', ()=>{ scale = Math.max(scale-0.2, 0.4); apply(); });
+      zReset.addEventListener('click', ()=>{ scale = 1; pos = {x:0,y:0}; apply(); });
+
+      canvas.addEventListener('mousedown', (e)=>{ if(scale<=1) return; dragging=true; canvas.style.cursor='grabbing'; start={x:e.clientX-pos.x,y:e.clientY-pos.y}; });
+      window.addEventListener('mousemove', (e)=>{ if(!dragging) return; pos={x:e.clientX-start.x,y:e.clientY-start.y}; apply(); });
+      window.addEventListener('mouseup', ()=>{ dragging=false; canvas.style.cursor='grab'; });
+      canvas.addEventListener('wheel', (e)=>{ e.preventDefault(); const d = -Math.sign(e.deltaY)*0.2; scale = Math.min(Math.max(scale+d, 0.4), 6); apply(); }, {passive:false});
+    })();
+  </script>
+</section>
+<!-- ====== END GALLERY ====== -->
+
+
+<section class="branches-section">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-title">
+      <h2>Our Branches</h2>
+      <p class="section-subtitle">Expanding our educational excellence across India</p>
+    </div>
+    
+    <div class="branches-grid">
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Kochi</span></div>
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Kozhikode</span></div>
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Bengaluru</span></div>
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Thrissur</span></div>
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Trivandrum</span></div>
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Kottayam</span></div>
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Kannur</span></div>
+      <div class="branch-card animated-item"><i class="fas fa-map-marker-alt branch-icon"></i><span>Coimbatore</span></div>
+    </div>
+    
+    <p class="text-center text-lg mt-6 animated-item branches-note">
+      Each branch is equipped with modern facilities and dedicated faculty, ensuring a consistent and inspiring learning experience for all students.
+    </p>
+  </div>
+</section>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const animatedItems = document.querySelectorAll('.animated-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('animate-in'); } });
+    }, { threshold: 0.1 });
+    animatedItems.forEach(item => observer.observe(item));
+  });
+</script>
+
+{% endblock %}
+

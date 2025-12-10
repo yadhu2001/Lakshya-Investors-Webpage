@@ -1,0 +1,29 @@
+{% extends 'investor/base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12">
+  <h1 class="text-3xl font-bold text-blue-800 mb-8">{{ page_title }}</h1>
+
+  {% if docs %}
+    <ul class="space-y-3">
+      {% for doc in docs %}
+        <li class="flex flex-wrap items-center gap-4 justify-between w-full bg-white p-4 rounded shadow">
+          <a href="{{ doc.document.url }}" target="_blank"
+             class="text-blue-600 hover:underline break-all flex-1 min-w-0">
+            {{ doc.title }}
+          </a>
+          <a href="{{ doc.document.url }}" download
+             class="shrink-0 inline-flex items-center justify-center h-10 w-10 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition"
+             title="Download">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+            </svg>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-gray-600 italic">No offer documents uploaded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

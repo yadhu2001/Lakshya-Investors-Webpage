@@ -1,0 +1,154 @@
+{% extends 'investor/base.html' %}
+
+{% block title %}Contact Us / Investor Contacts - Learnfluence{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-12">
+  <div class="bg-white rounded-lg shadow p-8">
+    <h2 class="text-2xl font-bold text-blue-900 mb-6">✉️ Send Us a Message</h2>
+
+    <!-- Company Secretary Contact Section -->
+    <div class="mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">📌  Compliance Officer</h3>
+      <p class="text-gray-700"><strong>Company Secretary:</strong> Amanpreet Kaur</      <p class="text-gray-700">
+        <strong>Phone:</strong> 
+        <a href="tel:+919061069922" class="text-blue-600 hover:underline">+91 90610 69922 🇮🇳</a>
+      </p>
+      <p class="text-gray-700">
+        <strong>Email:</strong> 
+        <a href="mailto:info@learnfluenceedu.com" class="text-blue-600 hover:underline">
+          info@learnfluenceedu.com
+        </a>
+      </p>
+      <p class="text-gray-700">
+        <strong>Address:</strong> D, D1, C &amp; C1, 49/137, Ponnurunni, Vyttila, Ernakulam, Kerala 682019
+      </p>
+    </div>
+
+    <!-- BLRM Section -->
+    <div class="mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">🏦 Book Running Lead Manager (BLRM)</h3>
+      <p class="text-gray-700"><strong>Saffron Capital Advisors Private Limited</strong></p>
+      <p class="text-gray-700">605, Sixth floor, Centre Point, Andheri Kurla Road, J.B. Nagar, Andheri (East), Mumbai- 400059, India.</p>
+      <p class="text-gray-700"><strong>Telephone:</strong> +91 22 4973 0394</p>
+      <p class="text-gray-700">
+        <strong>Email:</strong> 
+        <a href="mailto:info@saffronadvisor.com" class="text-blue-600 hover:underline">info@saffronadvisor.com</a>
+      </p>
+      <p class="text-gray-700">
+        <strong>Website:</strong> 
+        <a href="https://www.saffronadvisor.com/" target="_blank" class="text-blue-600 hover:underline">www.saffronadvisor.com</a>
+      </p>
+      <p class="text-gray-700">
+        <strong>Investor Grievance ID:</strong> 
+        <a href="mailto:investorgrievance@saffronadvisor.com" class="text-blue-600 hover:underline">investorgrievance@saffronadvisor.com</a>
+      </p>
+      <p class="text-gray-700"><strong>Contact Person:</strong> Saurabh Gaikwad / Mrigank Vashishtha</p>
+    </div>
+
+    <!-- RTA Section -->
+    <div class="mb-8 p-6 border border-gray-200 rounded-lg bg-gray-50">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4">📑 Registrar and Transfer Agent (RTA)</h3>
+      <p class="text-gray-700"><strong>Cameo Corporate Services Limited</strong></p>
+      <p class="text-gray-700">Subramanian Building, #1, Club House Road, Chennai - 600002, Tamil Nadu, India</p>
+      <p class="text-gray-700"><strong>Telephone:</strong> 044 40020700</p>
+      <p class="text-gray-700">
+        <strong>Email:</strong> 
+        <a href="mailto:priya@cameoindia.com" class="text-blue-600 hover:underline">priya@cameoindia.com</a>
+      </p>
+      <p class="text-gray-700">
+        <strong>Investor Grievance Email:</strong> 
+        <a href="mailto:learnfluence@cameindia.com" class="text-blue-600 hover:underline">learnfluence@cameindia.com</a>
+      </p>
+      <p class="text-gray-700">
+        <strong>Website:</strong> 
+        <a href="http://www.cameoindia.com" target="_blank" class="text-blue-600 hover:underline">www.cameoindia.com</a>
+      </p>
+      <p class="text-gray-700"><strong>Contact Person:</strong> K. Sreepriya</p>
+    </div>
+
+    {% if success %}
+      <div class="mb-4 p-3 rounded bg-green-50 text-green-800">
+        Thank you! Your message has been submitted.
+      </div>
+    {% endif %}
+
+    <!-- Contact Form -->
+    <form id="contactForm" action="{% url 'contact_us' %}" method="POST" class="space-y-4">
+      {% csrf_token %}
+
+      <div>
+        <label for="name" class="font-semibold text-gray-800">Your Name *</label>
+        <input type="text" id="name" name="name" required
+               class="w-full border border-gray-300 rounded px-4 py-2 mt-2">
+      </div>
+
+      <div>
+        <label for="email" class="font-semibold text-gray-800">Your Email *</label>
+        <input type="email" id="email" name="email" required
+               class="w-full border border-gray-300 rounded px-4 py-2 mt-2">
+      </div>
+
+      <div>
+        <label for="subject" class="font-semibold text-gray-800">Subject *</label>
+        <input type="text" id="subject" name="subject" required
+               class="w-full border border-gray-300 rounded px-4 py-2 mt-2">
+      </div>
+
+      <div>
+        <label for="message" class="font-semibold text-gray-800">Message *</label>
+        <textarea id="message" name="message" rows="6" required
+                  class="w-full border border-gray-300 rounded px-4 py-2 mt-2"></textarea>
+      </div>
+
+      <button type="submit"
+              class="bg-blue-600 text-white font-semibold rounded px-6 py-3 hover:bg-blue-700 transition">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Thank You Popup -->
+<div id="thankYouPopup" class="hidden fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+  <div class="bg-white p-6 rounded shadow-lg text-center">
+    <h2 class="text-xl font-bold text-blue-900 mb-4">🎉 Thank You!</h2>
+    <p>Your message has been submitted successfully.</p>
+    <button onclick="closePopup()"
+            class="mt-4 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Close</button>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const formData = new FormData(form);
+
+  fetch(form.action, {
+    method: "POST",
+    body: formData,
+    headers: { "X-Requested-With": "XMLHttpRequest" }
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      document.getElementById("thankYouPopup").classList.remove("hidden");
+      form.reset();
+    } else {
+      alert("Error: " + JSON.stringify(data.errors || {}));
+    }
+  })
+  .catch(err => {
+    console.error("Submit error:", err);
+    alert("Something went wrong.");
+  });
+});
+
+function closePopup() {
+  document.getElementById("thankYouPopup").classList.add("hidden");
+}
+</script>
+{% endblock %}
+

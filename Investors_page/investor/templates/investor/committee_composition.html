@@ -1,0 +1,43 @@
+{% extends 'investor/base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12 pb-28">  {# extra space above footer #}
+
+  {% for committee_name, docs in grouped_docs.items %}
+    <section class="mb-20">  {# more spacing between sections #}
+      <h2 class="text-2xl font-bold text-slate-800 mb-6">{{ committee_name }}</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {% for doc in docs %}
+          <article class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200 overflow-hidden transition hover:shadow-md">
+            
+            {# Fixed image container with consistent height #}
+            {% if doc.photo %}
+              <img
+                src="{{ doc.photo.url }}"
+                alt="{{ doc.name }}"
+                class="block w-full h-56 md:h-60 lg:h-64 object-cover"
+                loading="lazy"
+              >
+            {% else %}
+              <div class="flex items-center justify-center w-full h-56 md:h-60 lg:h-64 bg-slate-50 text-slate-400">
+                <span class="text-sm">No image</span>
+              </div>
+            {% endif %}
+
+            <div class="p-4">
+              <p class="text-slate-900 font-semibold truncate">{{ doc.name }}</p>
+              <p class="text-slate-600 text-sm truncate">{{ doc.designation }}</p>
+            </div>
+          </article>
+        {% empty %}
+          <p class="text-slate-500 italic">No members added yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+  {% empty %}
+    <p class="text-slate-500 italic">No committee entries added yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+

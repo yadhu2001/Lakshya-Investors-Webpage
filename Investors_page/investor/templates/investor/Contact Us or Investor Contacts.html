@@ -1,0 +1,52 @@
+{% extends 'investor/base.html' %}
+
+{% block title %}Contact Us / Investor Contacts - Learnfluence{% endblock %}
+
+{% block content %}
+<!-- Page Hero: consistent with other pages -->
+<section class="bg-blue-50 py-12 md:py-20 text-center">
+  <div class="max-w-4xl mx-auto px-6">
+    <h1 class="text-3xl md:text-5xl font-bold text-blue-900 mb-6">Contact Us / Investor Contacts</h1>
+    <p class="text-lg text-gray-700">Reach out to our investor relations team for inquiries about financials, corporate governance, or partnership opportunities.</p>
+  </div>
+</section>
+
+<!-- Contact Info Section -->
+<div class="max-w-4xl mx-auto px-6 py-12 space-y-8">
+  <div class="bg-white rounded-lg shadow p-8">
+    <h2 class="text-2xl font-bold text-blue-900 mb-6">📞 Contact Details</h2>
+    <div class="space-y-4 text-gray-700 text-lg">
+      <p><strong>Investor Relations Officer:</strong> Jane Doe</p>
+      <p><strong>Email:</strong> <a href="mailto:ir@learnfluenceedu.com" class="text-blue-600 hover:underline">ir@learnfluenceedu.com</a></p>
+      <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+      <p><strong>Office Address:</strong> 123 Corporate Plaza, Suite 456, City, Country</p>
+      <p><strong>Office Hours:</strong> Monday – Friday, 9:00 AM – 5:00 PM IST</p>
+    </div>
+  </div>
+
+  <!-- Optional Contact Form -->
+  <div class="bg-white rounded-lg shadow p-8">
+    <h2 class="text-2xl font-bold text-blue-900 mb-6">✉️ Send Us a Message</h2>
+    <form action="#" method="POST" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <label for="name" class="font-semibold text-gray-800">Your Name *</label>
+        <input type="text" id="name" name="name" required class="w-full border border-gray-300 rounded px-4 py-2 mt-2">
+      </div>
+      <div>
+        <label for="email" class="font-semibold text-gray-800">Your Email *</label>
+        <input type="email" id="email" name="email" required class="w-full border border-gray-300 rounded px-4 py-2 mt-2">
+      </div>
+      <div>
+        <label for="subject" class="font-semibold text-gray-800">Subject *</label>
+        <input type="text" id="subject" name="subject" required class="w-full border border-gray-300 rounded px-4 py-2 mt-2">
+      </div>
+      <div>
+        <label for="message" class="font-semibold text-gray-800">Message *</label>
+        <textarea id="message" name="message" rows="6" required class="w-full border border-gray-300 rounded px-4 py-2 mt-2"></textarea>
+      </div>
+      <button type="submit" class="bg-blue-600 text-white font-semibold rounded px-6 py-3 hover:bg-blue-700 transition">Submit</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

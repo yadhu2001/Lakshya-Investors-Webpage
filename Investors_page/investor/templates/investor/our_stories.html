@@ -1,0 +1,191 @@
+{% extends 'investor/base.html' %}
+{% load static youtube_extras %}
+
+{% block title %}Our Story | learnfluenceedu{% endblock %}
+
+{% block content %}
+<style>
+  /* ----- Page shell: wider & airier ----- */
+  .stories-container{
+    padding: 5rem 2rem;
+    max-width: min(1600px, 96vw);
+    margin: auto;
+  }
+
+  /* ----- Heading: a bit larger ----- */
+  .stories-heading{
+    font-size: clamp(2.4rem, 2rem + 2.2vw, 3.6rem);
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 1.75rem;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    background: linear-gradient(90deg,#1a4b8c,#0ea5e9 60%,#60a5fa);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .stories-subhead{
+    max-width: 860px;
+    margin:.25rem auto 2.25rem;
+    text-align:center; color:#4b5563;
+    font-size: clamp(1.05rem, .95rem + .45vw, 1.2rem);
+  }
+
+  :root{ --gap: clamp(16px, 2vw, 28px); --radius: 14px; }
+
+  /* ----- Each story ----- */
+  .story{
+    position: relative;
+    margin: clamp(1.5rem, 4vh, 3rem) 0;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:.25rem;
+  }
+
+  .story-head{ margin-bottom:.9rem; text-align:left; }
+  .story-head h2{
+    margin:0;
+    font-size: clamp(1.8rem, 1.1rem + 2vw, 2.6rem);
+    font-weight:700; color:#111827; letter-spacing:-.01em;
+  }
+  .story-head p{ margin:.45rem 0 0; color:#6b7280; font-size:clamp(1rem, .95rem + .3vw, 1.15rem); }
+
+  /* ----- Grid layout ----- */
+  .story-grid{ display:grid; grid-template-columns:1fr; gap:var(--gap); align-items:center; }
+  @media (min-width: 920px){
+    .story-grid.two{ grid-template-columns: 1.2fr 1fr; column-gap: clamp(24px,3.2vw,64px); }
+    .story.alt .media{ order:2; }
+    .story.alt .body{ order:1; }
+  }
+
+  /* ----- Media (natural image, no card) ----- */
+  .media{
+    position:relative;
+    border-radius:var(--radius);
+    margin-inline:auto;
+    max-width: 100%;
+    box-shadow:none;             /* remove heavy shadow card effect */
+    overflow:visible;            /* don’t crop */
+    height:auto;                 /* no forced height */
+  }
+  .media img{
+    max-width:100%;
+    height:auto;                 /* keep original aspect ratio */
+    display:block;
+    object-fit:contain;          /* no cropping */
+  }
+
+  .body{ line-height:1.9; color:#1f2937; font-size:clamp(1.08rem, 1rem + .35vw, 1.2rem); }
+  .body p{ margin:0 0 1.1rem; }
+  .body p:last-child{ margin-bottom:0; }
+
+  .kicker{ display:inline-flex; align-items:center; gap:.5rem; font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:#2563eb; margin-bottom:.6rem; font-weight:700; }
+  .dot{ width:6px; height:6px; background:#2563eb; border-radius:999px; display:inline-block; }
+
+  .stories-empty{ text-align:center; color:#6b7280; margin-top:2rem; }
+
+  /* ======== YouTube strip (unchanged) ======== */
+  .videos-wrap{ margin-top:4rem; }
+  .videos-head{ text-align:center; margin-bottom:1.25rem; }
+  .videos-heading{
+    font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.4rem);
+    font-weight:800; letter-spacing:-.01em; margin:.2rem 0 .35rem;
+    background: linear-gradient(90deg,#0ea5e9,#1a4b8c 60%,#60a5fa);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .videos-subhead{ color:#4b5563; max-width:760px; margin:0 auto; }
+
+  .video-grid{
+    display:grid; gap: var(--gap);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .video-card{ max-width: 360px; margin-inline: auto; }
+  .video-link{ display:block; text-decoration:none; color:inherit; }
+  .video-media{
+    position:relative; overflow:hidden; border-radius:var(--radius);
+    box-shadow:0 8px 20px rgba(2,6,23,.08);
+    height: 200px; background:#0b1220;
+  }
+  .video-media img{ width:100%; height:100%; object-fit: cover; display:block; transition:transform .5s ease, opacity .3s ease; }
+  .video-media .shade{ position:absolute; inset:0; background: linear-gradient(to top, rgba(0,0,0,.28), transparent 45%); opacity:.15; transition:opacity .3s ease; }
+  .play{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:48px; height:48px; border-radius:999px; background:rgba(255,255,255,.92); box-shadow:0 8px 20px rgba(2,6,23,.18); }
+  .play svg{ width:22px; height:22px; fill:#111827; margin-left:1px; }
+  .video-link:hover img{ transform:scale(1.03); }
+  .video-link:hover .video-media .shade{ opacity:.3; }
+  .video-meta{ padding:.6rem .25rem 0; text-align:center; }
+  .video-title{ font-size: 1rem; font-weight:700; margin:0; color:#111827; }
+  .video-date{ margin:.2rem 0 0; color:#6b7280; font-size:.9rem; }
+</style>
+
+<div class="stories-container">
+  <h1 class="stories-heading">Our Story</h1>
+
+  {% for s in sections %}
+    {% with has_img=s.image has_text=s.content %}
+    <article
+      class="story {% if has_img and has_text %}both{% endif %} {% if has_img and not has_text %}single-image{% endif %} {% if forloop.counter|divisibleby:2 %}alt{% endif %} reveal"
+      aria-label="{{ s.heading|default:'Story section' }}"
+    >
+      {% if s.heading or s.subheading %}
+        <header class="story-head">
+          <div class="kicker"><span class="dot"></span>Story</div>
+          <h2>{{ s.heading|default:"Untitled story" }}</h2>
+          {% if s.subheading %}<p>{{ s.subheading }}</p>{% endif %}
+        </header>
+      {% endif %}
+
+      {% if has_img and has_text %}
+        <div class="story-grid two">
+          <figure class="media">
+            <img src="{{ s.image.url }}" alt="{{ s.heading|default:'Story image' }}">
+          </figure>
+          <div class="body">
+            {{ s.content|linebreaks }}
+          </div>
+        </div>
+      {% elif has_img and not has_text %}
+        <figure class="media">
+          <img src="{{ s.image.url }}" alt="{{ s.heading|default:'Story image' }}">
+        </figure>
+      {% elif has_text and not has_img %}
+        <div class="story-grid">
+          <div class="body">
+            {{ s.content|linebreaks }}
+          </div>
+        </div>
+      {% endif %}
+    </article>
+    {% endwith %}
+  {% empty %}
+    <p class="stories-empty">No stories yet.</p>
+  {% endfor %}
+
+  {% if videos %}
+    <section class="videos-wrap reveal" aria-label="Video stories">
+      <header class="videos-head">
+        <div class="kicker"><span class="dot"></span>Watch</div>
+        <h2 class="videos-heading">From Our YouTube</h2>
+        <p class="videos-subhead">Conversations, launches, and behind-the-scenes—press play.</p>
+      </header>
+
+      <div class="video-grid">
+        {% for v in videos %}
+          <article class="video-card">
+            <a class="video-link" href="{{ v.youtube_url|youtube_watch }}" target="_blank" rel="noopener">
+              <figure class="video-media">
+                <img loading="lazy" src="{{ v.chosen_thumb }}" data-fallback="{{ v.auto_thumb_hq }}" alt="{{ v.title }}">
+                <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+              </figure>
+              <div class="video-meta">
+                <h3 class="video-title">{{ v.title }}</h3>
+                {% if v.published_at %}
+                  <p class="video-date">{{ v.published_at|date:"M j, Y" }}</p>
+                {% endif %}
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

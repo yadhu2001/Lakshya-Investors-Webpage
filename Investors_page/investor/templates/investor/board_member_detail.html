@@ -1,0 +1,50 @@
+{% extends 'investor/base.html' %}
+{% block title %}{{ member.name }} | Board Member{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 py-12">
+  <!-- Profile Section -->
+  <div class="grid md:grid-cols-2 gap-8 items-start">
+    <!-- Profile Info -->
+    <div>
+      <h2 class="text-3xl font-bold text-gray-900 font-montserrat">{{ member.name }}</h2>
+      <p class="text-lg text-gray-600 mb-4 font-montserrat uppercase tracking-wide">{{ member.designation }}</p>
+      <p class="text-gray-800 text-justify leading-relaxed">{{ member.brief_profile }}</p>
+    </div>
+
+    <!-- Profile Photo Card -->
+    <div>
+      <div class="w-full max-w-md mx-auto md:mx-0 rounded-xl overflow-hidden shadow-lg bg-white p-6">
+        <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="object-contain w-full h-auto rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Other Directorships -->
+  {% if member.directorships.exists %}
+  <div class="mt-12">
+    <h3 class="text-2xl font-semibold text-gray-900 mb-6 font-montserrat">Other Directorships</h3>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {% for d in member.directorships.all %}
+      <div class="bg-white border border-gray-200 rounded-xl p-5 flex gap-4 items-start hover:shadow-md transition-all duration-200">
+        <div class="flex-shrink-0 mt-1">
+          <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+            <!-- NEW ICON: Briefcase -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m-4-10h2a2 2 0 012 2v1H9V8a2 2 0 012-2zm8 5H5a2 2 0 00-2 2v7a2 2 0 002 2h14a2 2 0 002-2v-7a2 2 0 00-2-2z" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <p class="text-lg font-semibold text-gray-900 font-montserrat">{{ d.company_name }}</p>
+          <p class="text-sm text-gray-600 mt-1">{{ d.role }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

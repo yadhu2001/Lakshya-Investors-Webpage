@@ -1,0 +1,68 @@
+{% extends 'investor/base.html' %}
+{% block content %}
+<script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<div class="max-w-5xl mx-auto px-6 py-12">
+
+  <!-- Heading and Dropdown side by side -->
+  <div class="flex flex-wrap justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-blue-800">Financial Reports</h1>
+    
+    <form method="get">
+      <label for="year" class="sr-only">Select Financial Year:</label>
+      <select name="year" id="year" onchange="this.form.submit()"
+              class="border border-gray-300 rounded px-4 py-2 w-48 mt-4 sm:mt-0">
+        <option value="">-- Select Year --</option>
+        {% for year in financial_years %}
+          <option value="{{ year }}" {% if year == selected_year %}selected{% endif %}>{{ year }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+
+  {% if selected_year %}
+    <div x-data="{ open: null }" class="space-y-6">
+      {% for section, docs in grouped_docs.items %}
+        <div class="border-b pb-4">
+          <div class="flex justify-between items-center flex-wrap gap-4 mb-2">
+            <p class="text-lg text-gray-800 font-semibold flex-1 min-w-0">{{ section }}</p>
+            <button
+              @click="open === '{{ forloop.counter }}' ? open = null : open = '{{ forloop.counter }}'"
+              class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 shadow flex items-center justify-center transition duration-300 focus:outline-none">
+              <span class="text-white text-lg font-bold" x-text="open === '{{ forloop.counter }}' ? '-' : '+'"></span>
+            </button>
+          </div>
+
+          <div x-show="open === '{{ forloop.counter }}'"
+               x-transition:enter="transition ease-out duration-600"
+               x-transition:enter-start="opacity-0 transform scale-95"
+               x-transition:enter-end="opacity-100 transform scale-100"
+               x-transition:leave="transition ease-in duration-500"
+               x-transition:leave-start="opacity-100 transform scale-100"
+               x-transition:leave-end="opacity-0 transform scale-95"
+               class="mt-2 space-y-3">
+            {% for doc in docs %}
+              <div class="flex justify-between items-center p-4 border border-gray-200 rounded-md shadow-sm bg-white">
+                <a href="{{ doc.document.url }}" target="_blank" class="text-blue-600 hover:underline font-medium truncate">
+                  {{ doc.title }}
+                </a>
+                <a href="{{ doc.document.url }}" download
+                   class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-green-500 hover:bg-green-600 hover:shadow-lg transition duration-300"
+                   title="Download">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 16.5l4-4h-3V3h-2v9.5H8l4 4zm-6 2.5h12v2H6v-2z"/>
+                  </svg>
+                </a>
+              </div>
+            {% empty %}
+              <p class="text-gray-600 italic">No documents in this section.</p>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-gray-500 italic mt-8">Please select a Financial Year to view reports.</p>
+  {% endif %}
+</div>
+{% endblock %}
